@@ -785,6 +785,28 @@ details li { margin-bottom: 5px; }
   letter-spacing: -1.5px;
 }
 
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 50px;
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.contact-content {
+  min-width: 0;
+}
+
+.contact-content > p:not(.eyebrow) {
+  margin: 17px 0;
+}
+
+.contact-content .actions {
+  justify-content: flex-start;
+}
+
 .contact-panel > p:not(.eyebrow) {
   color: var(--muted);
   font-size: 13px;
@@ -793,6 +815,31 @@ details li { margin-bottom: 5px; }
 }
 
 .contact-panel .actions { justify-content: center; }
+
+.portfolio-qr {
+  width: fit-content;
+  margin: 0;
+  padding: 12px 12px 9px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(0,0,0,.22);
+}
+
+.portfolio-qr img {
+  display: block;
+  width: 190px;
+  height: 190px;
+}
+
+.portfolio-qr a {
+  display: block;
+  margin-top: 7px;
+  color: #4f4663;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
 
 .email-address {
   display: inline-block;
@@ -903,6 +950,24 @@ footer {
   .cert-panel {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .contact-content {
+    text-align: center;
+  }
+
+  .contact-content .actions,
+  .contact-panel .actions {
+    justify-content: center;
+  }
+
+  .portfolio-qr {
+    margin-inline: auto;
   }
 
   .edu-card { min-height: 300px; }
@@ -1417,40 +1482,59 @@ body.intro-lock { overflow: hidden; }
   <section class="section" id="contact">
     <div class="container">
       <div class="panel contact-panel reveal">
-        <p class="eyebrow">Let's connect</p>
-        <h2>Let’s build something<br><span class="gradient">meaningful.</span></h2>
+        <div class="contact-layout">
+          <div class="contact-content">
+            <p class="eyebrow">Let's connect</p>
+            <h2>Let’s build something<br><span class="gradient">meaningful.</span></h2>
 
-        <p>
-          I am open to internships, entry-level software development
-          opportunities and collaborative full-stack projects.
-        </p>
+            <p>
+              I am open to internships, entry-level software development
+              opportunities and collaborative full-stack projects.
+            </p>
 
-        <div class="actions">
-          <a class="btn btn-primary"
-             href="mailto:subishkannan.1810@gmail.com?subject=Portfolio%20Enquiry">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-            Email Me
-          </a>
+            <div class="actions">
+              <a class="btn btn-primary"
+                 href="mailto:subishkannan.1810@gmail.com?subject=Portfolio%20Enquiry">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                Email Me
+              </a>
 
-          <a class="btn btn-ghost"
-             href="https://www.linkedin.com/in/subish-kannan-r/"
-             target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
-            LinkedIn
-          </a>
+              <a class="btn btn-ghost"
+                 href="https://www.linkedin.com/in/subish-kannan-r/"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                LinkedIn
+              </a>
 
-          <a class="btn btn-ghost"
-             href="https://github.com/subishkannan"
-             target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-github" aria-hidden="true"></i>
-            GitHub
-          </a>
+              <a class="btn btn-ghost"
+                 href="https://github.com/subishkannan"
+                 target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                GitHub
+              </a>
+            </div>
+
+            <a class="email-address"
+               href="mailto:subishkannan.1810@gmail.com">
+              subishkannan.1810@gmail.com
+            </a>
+          </div>
+
+          <div class="portfolio-qr" aria-label="QR code for Subish Kannan R portfolio">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=380x380&margin=12&data=https%3A%2F%2Fsubishkannan.github.io%2F"
+              alt="Scan to open Subish Kannan R portfolio"
+              width="190"
+              height="190">
+            <a
+              href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=20&data=https%3A%2F%2Fsubishkannan.github.io%2F"
+              download="subish-kannan-portfolio-qr.png"
+              target="_blank"
+              rel="noopener noreferrer">
+              Download QR
+            </a>
+          </div>
         </div>
-
-        <a class="email-address"
-           href="mailto:subishkannan.1810@gmail.com">
-          subishkannan.1810@gmail.com
-        </a>
       </div>
     </div>
   </section>
